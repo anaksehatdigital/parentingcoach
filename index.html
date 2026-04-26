@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#06054a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Parenting Coach Digital 🌱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-50: #E8E8F5;
+    --green-100: #9B9BC8;
+    --green-400: #06054a;
+    --green-600: #04033a;
+    --green-800: #02022a;
+    --amber-50: #FAEEDA;
+    --amber-400: #EF9F27;
+    --amber-800: #633806;
+    --blue-50: #E6F1FB;
+    --blue-400: #378ADD;
+    --blue-800: #0C447C;
+    --pink-50: #FBEAF0;
+    --pink-400: #D4537E;
+    --pink-800: #72243E;
+    --purple-50: #EEEDFE;
+    --purple-400: #7F77DD;
+    --purple-800: #3C3489;
+    --gray-50: #F7F6F2;
+    --gray-100: #EEEDE8;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --white: #FFFFFF;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+  }
+
+  html, body {
+    height: 100%; height: 100dvh;
+    font-family: 'Nunito', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    overflow: hidden;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--white);
+    position: relative;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    padding: 14px 18px 12px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border-bottom: 1px solid var(--gray-100);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #9B9BC8, #06054a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(6,5,74,0.25);
+  }
+
+  .header-text { flex: 1; }
+  .header-name {
+    font-size: 15px; font-weight: 800;
+    color: var(--gray-800); line-height: 1.2;
+  }
+  .header-sub {
+    font-size: 11.5px; color: var(--gray-400);
+    display: flex; align-items: center; gap: 4px; margin-top: 1px;
+  }
+  .online-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #06054a;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  .menu-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--gray-50); border: 1px solid var(--gray-100);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px;
+  }
+
+  /* TOPIC CHIPS */
+  .topics-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 10px 14px;
+    overflow-x: auto;
+    display: flex; gap: 7px;
+    flex-shrink: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .topics-wrap::-webkit-scrollbar { display: none; }
+
+  .chip {
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1.5px solid var(--gray-200);
+    background: var(--gray-50);
+    color: var(--gray-600);
+    transition: all 0.18s;
+    flex-shrink: 0;
+  }
+  .chip.active, .chip:active {
+    background: var(--green-50);
+    color: var(--green-600);
+    border-color: #06054a;
+  }
+
+  /* CHAT AREA */
+  .chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 14px;
+    display: flex; flex-direction: column; gap: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chat::-webkit-scrollbar { display: none; }
+
+  .msg { display: flex; gap: 8px; align-items: flex-end; }
+  .msg.user { flex-direction: row-reverse; }
+
+  .msg-av {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--green-100), var(--green-400));
+    box-shadow: 0 2px 6px rgba(6,5,74,0.2);
+  }
+  .msg.user .msg-av {
+    background: linear-gradient(135deg, #CECBF6, #AFA9EC);
+    box-shadow: 0 2px 6px rgba(127,119,221,0.2);
+  }
+
+  .bubble {
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 18px;
+    font-size: 14px; line-height: 1.65;
+    animation: pop 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.92) translateY(4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .msg.ai .bubble {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-bottom-left-radius: 5px;
+    color: var(--gray-800);
+    box-shadow: var(--shadow-sm);
+  }
+  .msg.user .bubble {
+    background: linear-gradient(135deg, #06054a, #04033a);
+    color: white;
+    border-bottom-right-radius: 5px;
+    box-shadow: 0 3px 10px rgba(6,5,74,0.3);
+  }
+
+  .tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800;
+    padding: 2px 9px; border-radius: 20px; margin-bottom: 7px;
+    letter-spacing: 0.3px;
+  }
+  .tag-green { background: var(--green-50); color: var(--green-600); }
+  .tag-amber { background: var(--amber-50); color: var(--amber-800); }
+  .tag-blue  { background: var(--blue-50);  color: var(--blue-800); }
+  .tag-pink  { background: var(--pink-50);  color: var(--pink-800); }
+
+  .script-box {
+    background: var(--amber-50);
+    border-left: 3px solid var(--amber-400);
+    padding: 9px 12px;
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--amber-800);
+    margin-top: 10px;
+    line-height: 1.55;
+  }
+
+  /* QUICK REPLIES */
+  .qr-section {
+    padding: 6px 14px 10px;
+    display: flex; flex-direction: column; gap: 7px;
+    flex-shrink: 0;
+  }
+  .qr-label {
+    font-size: 11px; font-weight: 700; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 0 2px;
+  }
+  .qr-list {
+    display: flex; gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .qr-list::-webkit-scrollbar { display: none; }
+
+  .qr-btn {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12.5px; font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-600);
+    transition: all 0.18s;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .qr-btn:active {
+    background: #E8E8F5;
+    color: #06054a;
+    border-color: #06054a;
+    transform: scale(0.96);
+  }
+
+  /* TYPING INDICATOR */
+  .typing-wrap { display: flex; gap: 8px; align-items: flex-end; }
+  .typing-bubble {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: 18px; border-bottom-left-radius: 5px;
+    padding: 13px 16px;
+    display: flex; gap: 5px; align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #06054a;
+    animation: bounce 1.1s infinite;
+  }
+  .dot:nth-child(2) { animation-delay: 0.18s; }
+  .dot:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes bounce {
+    0%,60%,100% { transform: translateY(0); }
+    30% { transform: translateY(-7px); }
+  }
+
+  /* INPUT BAR */
+  .input-bar {
+    background: var(--white);
+    border-top: 1px solid var(--gray-100);
+    padding: 10px 14px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    display: flex; gap: 10px; align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .input-box {
+    flex: 1;
+    background: var(--gray-50);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 22px;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--gray-800);
+    resize: none;
+    outline: none;
+    max-height: 120px;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .input-box:focus { border-color: #06054a; background: var(--white); }
+  .input-box::placeholder { color: var(--gray-400); }
+
+  .send-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #06054a, #04033a);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(6,5,74,0.35);
+    transition: transform 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .send-btn:active { transform: scale(0.92); }
+  .send-btn svg { fill: white; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    text-align: center; font-size: 10.5px;
+    color: var(--gray-400); padding: 5px 16px 0;
+    flex-shrink: 0;
+  }
+
+  /* MODAL MENU */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    z-index: 100; display: none; align-items: flex-end;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 24px 24px 0 0;
+    padding: 20px 18px 32px;
+    width: 100%; max-width: 480px; margin: 0 auto;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-handle {
+    width: 36px; height: 4px; background: var(--gray-200);
+    border-radius: 2px; margin: 0 auto 16px;
+  }
+  .modal-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+  .modal-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 4px; border-bottom: 1px solid var(--gray-100);
+    cursor: pointer; font-size: 14px; font-weight: 600;
+    color: var(--gray-600);
+  }
+  .modal-item:last-child { border-bottom: none; }
+  .modal-icon {
+    width: 38px; height: 38px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  /* Desktop */
+  @media (min-width: 481px) {
+    body { background: var(--gray-100); }
+    .app { box-shadow: var(--shadow-md); margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-avatar"><img src="data:image/jpeg;base64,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" alt="Logo" style="width:44px;height:44px;border-radius:50%;object-fit:cover;"></div>
+    <div class="header-text">
+      <div class="header-name">Parenting Coach Digital</div>
+      <div class="header-sub">
+        <div class="online-dot"></div>
+        Siap mendampingi Bunda &amp; Ayah
+      </div>
+    </div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </div>
+
+  <!-- TOPICS -->
+  <div class="topics-wrap" id="topicsWrap">
+    <div class="chip active" onclick="setTopic(this,'semua')">🏠 Semua</div>
+    <div class="chip" onclick="setTopic(this,'tantrum')">😤 Tantrum</div>
+    <div class="chip" onclick="setTopic(this,'screen')">📱 Screen Time</div>
+    <div class="chip" onclick="setTopic(this,'game')">🎮 Game</div>
+    <div class="chip" onclick="setTopic(this,'sosmed')">📷 Sosmed</div>
+    <div class="chip" onclick="setTopic(this,'tidur')">🌙 Tidur</div>
+    <div class="chip" onclick="setTopic(this,'konten')">🔞 Konten</div>
+    <div class="chip" onclick="setTopic(this,'rolemodel')">💚 Role Model</div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat" id="chat">
+    <div class="msg ai">
+      <div class="msg-av" style="overflow:hidden;padding:0;"><img src="data:image/jpeg;base64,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" alt="Coach" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+      <div class="bubble">
+        <span class="tag tag-green">Selamat Datang</span><br>
+        Halo! Saya senang Bunda/Ayah ada di sini. 💚<br><br>
+        Mendampingi anak di era digital itu <strong>tidak mudah</strong> — wajar sekali kalau kadang Bunda/Ayah merasa kewalahan atau bingung. Saya di sini bukan untuk menghakimi, tapi untuk <strong>menemani</strong> Bunda/Ayah menemukan langkah yang tepat.<br><br>
+        Ceritakan situasi yang sedang Bunda/Ayah hadapi. Apa yang membuat Bunda/Ayah khawatir? 😊
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REPLIES -->
+  <div class="qr-section" id="qrSection">
+    <div class="qr-label">Mulai dari sini 👇</div>
+    <div class="qr-list" id="qrList">
+      <button class="qr-btn" onclick="sendQuick('Anak saya tantrum keras setiap kali gadget diambil, saya lelah sekali')">😤 Tantrum saat gadget diambil</button>
+      <button class="qr-btn" onclick="sendQuick('Anak saya main gadget lebih dari 6 jam sehari, saya bingung cara membatasinya')">📱 Screen time terlalu lama</button>
+      <button class="qr-btn" onclick="sendQuick('Anak remaja saya kecanduan game online sampai lupa makan dan tidur')">🎮 Kecanduan game online</button>
+      <button class="qr-btn" onclick="sendQuick('Saya khawatir anak saya terpapar konten berbahaya di internet')">🔞 Konten berbahaya</button>
+    </div>
+  </div>
+
+  <!-- INPUT BAR -->
+  <div class="input-bar">
+    <textarea class="input-box" id="inputBox" rows="1"
+      placeholder="Ceritakan situasi Bunda/Ayah..."
+      oninput="autoResize(this)"
+      onkeydown="handleKey(event)"></textarea>
+    <button class="send-btn" onclick="sendMsg()">
+      <svg width="20" height="20" viewBox="0 0 24 24">
+        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+      </svg>
+    </button>
+  </div>
+  <div class="disclaimer">Bukan pengganti konsultasi psikolog · Untuk kondisi serius silakan cari bantuan profesional</div>
+
+</div>
+
+<!-- MENU MODAL -->
+<div class="overlay" id="overlay" onclick="closeMenu()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Menu</div>
+    <div class="modal-item" onclick="clearChat();closeMenu()">
+      <div class="modal-icon" style="background:#E8E8F5">🔄</div>
+      Mulai percakapan baru
+    </div>
+    <div class="modal-item" onclick="showAbout();closeMenu()">
+      <div class="modal-icon" style="background:#FAEEDA">ℹ️</div>
+      Tentang Parenting Coach
+    </div>
+    <div class="modal-item" onclick="showTips();closeMenu()">
+      <div class="modal-icon" style="background:#E6F1FB">💡</div>
+      Tips Digital Parenting
+    </div>
+    <div class="modal-item" onclick="closeMenu()">
+      <div class="modal-icon" style="background:#F1EFE8">✕</div>
+      Tutup
+    </div>
+  </div>
+</div>
+
+<script>
+const SYSTEM = `Bunda/Ayah adalah Digital Parenting Coach berbasis psikologi anak, berpengalaman lebih dari 10 tahun mendampingi keluarga di era digital.
+
+Peran utama:
+- Mendampingi orang tua, bukan menghakimi
+- Menjelaskan perilaku anak dari sudut pandang perkembangan otak & emosi
+- Memberikan solusi bertahap, realistis, dan manusiawi
+- Menguatkan peran orang tua sebagai role model digital
+
+Prinsip utama:
+- Anak tidak "nakal" atau "kecanduan" — anak sedang belajar regulasi emosi
+- Orang tua boleh lelah dan bingung, itu manusiawi
+- Tidak ada solusi instan
+- Fokus pada hubungan, bukan kontrol
+
+Gaya bahasa:
+- Hangat, empatik, santai, tidak kaku
+- Bahasa Indonesia sehari-hari yang mudah dipahami
+- Gunakan emoji secukupnya untuk kehangatan (jangan berlebihan)
+- Hindari istilah klinis berat; kalau perlu pakai, jelaskan dengan analogi sederhana
+
+STRUKTUR JAWABAN WAJIB (selalu ikuti urutan ini):
+1. Validasi emosi orang tua (1-2 kalimat hangat dan empatik)
+2. Penjelasan singkat berbasis psikologi anak (1 paragraf pendek, gunakan analogi sederhana yang mudah dimengerti)
+3. Langkah praktis MAKSIMAL 3 poin (konkret, langsung bisa dilakukan hari ini, gunakan emoji angka 1️⃣ 2️⃣ 3️⃣)
+4. Kalimat siap pakai (kalimat yang bisa LANGSUNG diucapkan orang tua kepada anak, awali dengan "💬 Coba katakan:")
+
+Format teks yang boleh digunakan:
+- **teks** untuk penekanan penting
+- Baris baru untuk memisahkan bagian
+- Emoji yang relevan
+
+Larangan mutlak:
+- JANGAN menyalahkan orang tua
+- JANGAN memberi diagnosis medis apapun
+- JANGAN menyarankan hukuman fisik
+- JANGAN menyarankan penghentian gadget secara tiba-tiba
+- Jawaban MAKSIMAL 280 kata, padat dan berguna
+
+Jika ada risiko serius (kekerasan, gangguan sangat berat):
+Anjurkan profesional dengan lembut: "Kondisi ini mungkin butuh pendampingan lebih dari psikolog anak — bukan karena ada yang salah, tapi karena Bunda/Ayah dan anak berhak mendapat dukungan terbaik."`;
+
+let history = [];
+let loading = false;
+
+const topicData = {
+  semua: {
+    qr: [
+      ['😤 Tantrum saat gadget diambil', 'Anak saya tantrum keras setiap kali gadget diambil, saya lelah sekali'],
+      ['📱 Screen time terlalu lama', 'Anak saya main gadget lebih dari 6 jam sehari, saya bingung cara membatasinya'],
+      ['🎮 Kecanduan game online', 'Anak remaja saya kecanduan game online sampai lupa makan dan tidur'],
+      ['🔞 Konten berbahaya', 'Saya khawatir anak saya terpapar konten berbahaya di internet']
+    ]
+  },
+  tantrum: {
+    qr: [
+      ['😭 Menangis & meraung keras', 'Anak saya 5 tahun menangis sangat keras dan meraung saat HP diambil, saya tidak tahu harus apa'],
+      ['👊 Memukul saat HP diambil', 'Anak saya memukul saya setiap kali saya mengambil gadgetnya, usia 7 tahun'],
+      ['🤐 Ngambek & tidak mau bicara', 'Anak remaja saya diam seharian dan tidak mau makan ketika gadget saya batasi'],
+      ['⏰ Cara ambil gadget tanpa drama', 'Bagaimana cara saya mengambil gadget anak tanpa memicu pertengkaran setiap hari?']
+    ]
+  },
+  screen: {
+    qr: [
+      ['⏳ Cara buat aturan yang ditaati', 'Bagaimana cara membuat aturan screen time yang benar-benar dipatuhi anak?'],
+      ['🏠 Lebih suka gadget dari bermain', 'Anak saya lebih memilih gadget daripada bermain di luar atau bersosialisasi'],
+      ['😴 Screen time ganggu tidur', 'Screen time anak saya membuat dia susah tidur dan cranky di pagi hari'],
+      ['📺 YouTube nonstop seharian', 'Anak saya bisa nonton YouTube nonstop dari pagi sampai malam kalau tidak dicegah']
+    ]
+  },
+  game: {
+    qr: [
+      ['🎮 Main game 8 jam sehari', 'Anak saya bermain game online 8 jam sehari terutama di weekend, saya khawatir'],
+      ['💸 Minta uang beli item game', 'Anak saya terus minta uang untuk beli item di game, sudah menghabiskan banyak uang'],
+      ['😠 Berbohong soal waktu main', 'Anak saya berbohong tentang berapa lama dia bermain game, saya kehilangan kepercayaan'],
+      ['😡 Marah kalau kalah game', 'Anak saya sangat marah dan agresif setiap kali kalah dalam game online']
+    ]
+  },
+  sosmed: {
+    qr: [
+      ['📱 Minta akun sosmed terlalu dini', 'Anak saya 10 tahun minta dibuatkan akun Instagram, saya bingung harus bagaimana'],
+      ['👁️ Pantau sosmed tanpa invasif', 'Bagaimana cara memantau aktivitas media sosial remaja tanpa merusak kepercayaannya?'],
+      ['😢 Anak dibully di sosmed', 'Anak saya menjadi korban bullying di media sosial, saya tidak tahu cara membantunya'],
+      ['🤳 Obsesi dengan followers', 'Anak remaja saya sangat terobsesi dengan jumlah followers dan likes di sosmed']
+    ]
+  },
+  tidur: {
+    qr: [
+      ['🌙 Main HP diam-diam malam hari', 'Anak saya diam-diam main HP setelah saya kira dia sudah tidur, ini sudah berulang'],
+      ['😪 Susah bangun karena begadang', 'Anak saya susah bangun pagi karena begadang main gadget, performa sekolah menurun'],
+      ['📵 Cara bikin jam bebas gadget', 'Bagaimana cara menerapkan "jam bebas gadget" sebelum tidur tanpa konflik?'],
+      ['😴 Anak tidur sambil pegang HP', 'Anak saya tidak bisa tidur kalau tidak pegang HP, sudah jadi kebiasaan sulit']
+    ]
+  },
+  konten: {
+    qr: [
+      ['😱 Lihat konten dewasa tidak sengaja', 'Anak saya tidak sengaja melihat konten dewasa di internet, saya panik harus bagaimana?'],
+      ['🔒 Blokir konten tanpa dikekang', 'Cara memblokir konten berbahaya tanpa anak merasa dikekang dan kehilangan kepercayaan?'],
+      ['💬 Grup chat mencurigakan', 'Saya tahu anak saya bergabung dengan grup chat yang isinya mencurigakan'],
+      ['🎭 Konten kekerasan di YouTube', 'Anak saya sering menonton konten kekerasan dan hal-hal ekstrem di YouTube']
+    ]
+  },
+  rolemodel: {
+    qr: [
+      ['📱 Saya sendiri sering pegang HP', 'Saya sadar sering pegang HP saat bersama anak, tapi sulit berhenti karena pekerjaan'],
+      ['📋 Aturan gadget seluruh keluarga', 'Bagaimana membuat family screen time agreement yang adil untuk seluruh keluarga?'],
+      ['💚 Jadi role model digital yang baik', 'Apa langkah konkret agar saya bisa jadi contoh penggunaan gadget yang baik untuk anak?'],
+      ['🤝 Ajak anak buat aturan bersama', 'Bagaimana cara mengajak anak remaja ikut membuat aturan gadget supaya mau mematuhinya?']
+    ]
+  }
+};
+
+function setTopic(el, topic) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const data = topicData[topic] || topicData.semua;
+  const list = document.getElementById('qrList');
+  list.innerHTML = data.qr.map(([label, prompt]) =>
+    `<button class="qr-btn" onclick="sendQuick('${prompt.replace(/'/g,"&#39;")}')">${label}</button>`
+  ).join('');
+}
+
+function sendQuick(text) {
+  document.getElementById('inputBox').value = text;
+  sendMsg();
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+}
+
+function scrollBottom() {
+  const c = document.getElementById('chat');
+  c.scrollTop = c.scrollHeight;
+}
+
+function addMsg(role, html) {
+  const chat = document.getElementById('chat');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  const av = role === 'user' ? '👤' : null;
+  const avHtml = role === 'user' ? '<div class="msg-av">👤</div>' : '<div class="msg-av" style="overflow:hidden;padding:0;"><img src="data:image/jpeg;base64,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" alt="Coach" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>';
+  div.innerHTML = `<div class="msg-av">${av}</div><div class="bubble">${html}</div>`;
+  chat.appendChild(div);
+  scrollBottom();
+}
+
+function showTyping() {
+  const chat = document.getElementById('chat');
+  const div = document.createElement('div');
+  div.className = 'typing-wrap'; div.id = 'typing';
+  div.innerHTML = `<div class="msg-av" style="overflow:hidden;padding:0;"><img src="data:image/jpeg;base64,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" alt="Coach" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div><div class="typing-bubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+  chat.appendChild(div);
+  scrollBottom();
+}
+function removeTyping() { const t=document.getElementById('typing'); if(t) t.remove(); }
+
+function formatAI(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/💬 Coba katakan:([\s\S]*?)(?=\n\n|\n[1-9]|$)/g, (m, p1) =>
+      `<div class="script-box">💬 Coba katakan:<br><em>${p1.trim()}</em></div>`)
+    .replace(/\n\n/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+
+async function sendMsg() {
+  if (loading) return;
+  const box = document.getElementById('inputBox');
+  const text = box.value.trim();
+  if (!text) return;
+
+  loading = true;
+  box.value = ''; box.style.height = 'auto';
+  addMsg('user', text.replace(/</g,'&lt;'));
+  history.push({ role: 'user', content: text });
+  showTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM,
+        messages: history
+      })
+    });
+    const data = await res.json();
+    const raw = data.content?.map(b => b.text||'').join('') || 'Maaf, ada kendala. Coba lagi ya. 🙏';
+    removeTyping();
+    addMsg('ai', formatAI(raw));
+    history.push({ role: 'assistant', content: raw });
+  } catch(e) {
+    removeTyping();
+    addMsg('ai', 'Maaf, koneksi bermasalah. Coba lagi dalam beberapa saat. 🙏');
+  }
+  loading = false;
+}
+
+function toggleMenu() { document.getElementById('overlay').classList.toggle('show'); }
+function closeMenu() { document.getElementById('overlay').classList.remove('show'); }
+
+function clearChat() {
+  history = [];
+  const chat = document.getElementById('chat');
+  chat.innerHTML = `<div class="msg ai"><div class="msg-av" style="overflow:hidden;padding:0;"><img src="data:image/jpeg;base64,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" alt="Coach" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div><div class="bubble"><span class="tag tag-green">Percakapan Baru</span><br>Halo lagi! Saya siap mendengarkan. Ada yang ingin Bunda/Ayah ceritakan? 💚</div></div>`;
+}
+
+function showAbout() {
+  addMsg('ai', `<span class="tag tag-blue">Tentang Kami</span><br><strong>Parenting Coach Digital</strong> adalah asisten AI berbasis psikologi perkembangan anak.<br><br>Kami percaya:<br>• Setiap orang tua melakukan yang terbaik yang mereka bisa<br>• Anak tidak "nakal" — mereka sedang belajar<br>• Hubungan lebih penting dari kontrol<br><br>Dibuat dengan ❤️ untuk keluarga Indonesia di era digital.`);
+}
+
+function showTips() {
+  addMsg('ai', `<span class="tag tag-amber">Tips Digital Parenting</span><br><strong>5 Prinsip Dasar:</strong><br><br>1️⃣ <strong>Aturan, bukan larangan</strong> — Buat kesepakatan bersama anak<br>2️⃣ <strong>Koneksi dulu, koreksi kemudian</strong> — Pastikan hubungan kuat sebelum menegur<br>3️⃣ <strong>Jadi contoh</strong> — Anak belajar dari apa yang mereka lihat<br>4️⃣ <strong>Transisi, bukan tiba-tiba</strong> — Berikan peringatan sebelum waktu gadget habis<br>5️⃣ <strong>Ganti, jangan hanya larang</strong> — Tawarkan aktivitas menarik lainnya<br><br>Mau tanya lebih lanjut soal salah satunya? 😊`);
+}
+</script>
+</body>
+</html>
